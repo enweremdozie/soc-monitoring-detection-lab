@@ -1,0 +1,8 @@
+index=* (EventCode=4624 OR EventCode=4625)
+| stats
+    count(eval(EventCode=4625)) as failed_logins
+    count(eval(EventCode=4624)) as successful_logins
+    latest(_time) as last_seen
+    values(Logon_Type) as logon_types
+  by host Account_Name
+| where failed_logins > 3 AND successful_logins > 0

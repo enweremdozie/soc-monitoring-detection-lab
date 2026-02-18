@@ -1,0 +1,2 @@
+index=* EventCode=4625
+| timechart span=5m count as failed_logins
